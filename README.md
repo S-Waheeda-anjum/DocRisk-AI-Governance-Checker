@@ -1,166 +1,217 @@
 
-# DocRisk — AI Governance & Risk Checker
+🛡️ DocRisk – AI Governance & Risk Checker
 
-DocRisk is a small, explainable Python project that screens policy documents against
-12 AI governance controls. It returns structured findings with severity, source quotes,
-suggested controls, TF-IDF retrieved context, and a quote-grounding flag.
+An AI governance screening tool that analyzes policy documents against 12 governance controls using evidence-based text analysis.
 
-> **Important:** This is a learning/demo tool, not legal advice, an audit opinion,
-> a certification, or proof that an organization complies with any law or framework.
+📌 Project Overview
 
-## Features
+DocRisk helps identify governance-related evidence and potential documentation gaps in AI policy documents.
 
-- `docrisk` Python package with 12 labelled governance controls.
-- TXT, Markdown, PDF and DOCX document loading.
-- TF-IDF retrieval over source sentences (retrieval supports evidence discovery; it
-  does not itself prove compliance).
-- Offline rules mode.
-- Optional LLM extension interface with strict exact-substring quote verification.
-- Structured JSON report with control status, severity, evidence quote and recommendation.
-- 12 hand-labelled sample policies and per-control accuracy, precision, recall and
-  quote-grounding evaluation.
-- Unit tests with pytest.
-- Optional Streamlit upload UI.
+It analyzes uploaded documents, extracts relevant evidence, checks whether quotations are grounded in the original document, and generates structured findings and recommendations.
 
-## Install
+Note: DocRisk is an educational screening tool, not a legal compliance certification system.
 
-Python 3.10+ is required.
+✨ Features
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -e ".[dev]"
-```
+Analysis against 12 AI governance controls
 
-Optional UI and LLM HTTP client dependencies:
+Document upload: TXT, MD, PDF and DOCX
 
-```bash
-pip install -e ".[ui,llm]"
-```
+Rules-based evidence detection
 
-## Run the checker
+Source-grounded evidence verification
 
-```bash
-docrisk sample_policies/03_privacy.txt --mode rules --output report.json
-```
+Governance findings and recommendations
 
-Or use the library:
+Interactive Streamlit dashboard
 
-```python
-from docrisk import RiskAnalyzer
-from docrisk.loader import load_document
+Governance and severity charts
 
-text = load_document("policy.docx")
-report = RiskAnalyzer(mode="rules").analyze_text(text, "policy.docx")
-print(report["summary"])
-```
+PDF, CSV and JSON report generation
 
-## Streamlit upload interface
+Automated testing and evaluation
 
-```bash
-streamlit run src/docrisk/streamlit_app.py
-```
+🧩 Governance Controls
 
-The optional UI currently runs the offline rules analyzer. It accepts `.txt`, `.md`,
-`.pdf`, and `.docx` uploads and provides a JSON download.
+Accountability and ownership
 
-## LLM mode
+Human oversight
 
-The core package deliberately does not bind to a specific model vendor. Supply an
-adapter implementing:
+Privacy and personal data
 
-```python
-class MyLLMAdapter:
-    def suggest(self, source_text, controls, findings):
-        # Return {control_id: {"evidence_quote": "...",
-        #                     "suggested_control": "..."}}
-        ...
-```
+Security and access control
 
-Then call `RiskAnalyzer(mode="llm", llm_client=MyLLMAdapter())`.
+Data quality and provenance
 
-LLM output is advisory. A proposed quote is accepted only if it appears verbatim in
-the original document. An ungrounded quote is rejected and recorded. This check
-prevents fabricated quotations, but does not prevent incorrect interpretations of
-genuine quotations.
+Bias and fairness
 
-## Evaluation
+Transparency and explainability
 
-The sample benchmark has 12 short synthetic policies. Labels are manually curated
-and each sample has a binary label for all 12 controls. Run:
+Risk assessment and impact analysis
 
-```bash
-python scripts/evaluate_samples.py
-```
+Monitoring and incident response
 
-This writes `evaluation_report.json` with accuracy, precision, recall per control,
-micro-averaged metrics, and the quote-grounding rate.
+Third-party and vendor management
 
-**Interpret the scores cautiously:** the dataset is tiny, synthetic, and deliberately
-focused on one control per document. It is not representative of real policy language.
-Metrics are useful for regression checks, not claims of real-world model performance.
+Documentation and recordkeeping
 
-## Output semantics
+Lifecycle review and change management
 
-- `evidence_found`: a positive phrase matched a control pattern.
-- `gap_or_negative_evidence`: a phrase matched but the sentence appears negated.
-- `no_evidence_found`: no configured phrase was found. This means *not found in the
-  supplied text*, not necessarily absent from the organization's actual practices.
-- Severity is a heuristic priority label. A positive match is assigned `low` severity
-  to indicate a detected item, not a low risk rating. Gaps use the control's default
-  severity.
+🛠️ Technologies Used
 
-## Limitations and risks
+Python
 
-1. **Keyword dependence:** paraphrases, implicit controls, and unusual terminology may
-   be missed; generic phrase matches may be false positives.
-2. **Negation is simplistic:** the heuristic can misread complex grammar, exceptions,
-   and scope. Human review is required.
-3. **No legal mapping:** controls are a compact educational library, not a complete
-   mapping to ISO, NIST, EU AI Act, or any jurisdiction's law.
-4. **No proof of implementation:** policy language does not show that controls operate
-   effectively in practice.
-5. **Document extraction:** scanned PDFs need OCR, which is not included. Extraction
-   quality can affect findings.
-6. **Privacy/security:** do not upload confidential, personal, regulated, or
-   commercially sensitive documents to an environment unless authorized. This demo
-   has no database, authentication, encryption-at-rest, or retention-management layer.
-7. **LLM risks:** model outputs may be wrong, biased, incomplete, or prompt-injected by
-   document content. Treat documents as untrusted input; never execute their content.
-   The quote verifier validates exact text only, not semantic correctness.
-8. **Evaluation limits:** 12 synthetic samples are far too small to support broad
-   accuracy claims. Build a larger, independently reviewed benchmark before deployment.
+Streamlit
 
-## Project structure
+Scikit-learn
 
-```text
+Pandas / NumPy
+
+TF-IDF
+
+PyPDF
+
+Python-docx
+
+ReportLab
+
+Pytest
+
+📂 Project Structure
+
 docrisk_project/
-├── pyproject.toml
+├── src/
+│   └── docrisk/
+├── tests/
+├── scripts/
+├── sample_policies/
 ├── README.md
-├── src/docrisk/
-│   ├── __init__.py
-│   ├── analyzer.py
-│   ├── controls.py
-│   ├── evaluation.py
-│   ├── loader.py
-│   ├── retrieval.py
-│   ├── cli.py
-│   └── streamlit_app.py
-├── sample_policies/   # 12 synthetic policies + labels.json
-├── scripts/evaluate_samples.py
-└── tests/
-```
+├── pyproject.toml
+└── .gitignore
 
-## Resume-ready project entry
+⚙️ Installation
 
-**DocRisk — AI Governance & Risk Checker | Python, scikit-learn, TF-IDF, NLP, pytest**
-- Built a Python tool to screen policy documents against 12 AI governance controls and
-  generate structured risk findings with severity, evidence quotes, and recommended controls.
-- Implemented TF-IDF evidence retrieval and exact-source quote verification, with an
-  extensible rules/LLM analysis interface.
-- Created a 12-document labelled evaluation set and automated per-control accuracy,
-  precision, recall, and evidence-grounding metrics; added unit tests and documentation.
+Clone the repository:
 
-Only add measured metric values to a resume after running the benchmark and reviewing
-its limitations.
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd docrisk_project
+
+Create a virtual environment:
+
+python -m venv .venv
+
+Activate it on Windows PowerShell:
+
+.venv\Scripts\Activate.ps1
+
+Install the project:
+
+python -m pip install --upgrade pip
+pip install -e ".[dev,ui]"
+
+🚀 Run the Application
+
+streamlit run src/docrisk/streamlit_app.py
+
+Open the local Streamlit URL displayed in your terminal.
+
+🧪 Run Tests
+
+pytest -v
+
+📊 Evaluation
+
+The initial synthetic benchmark produced:
+
+Metric
+
+Result
+
+Samples
+
+12
+
+Micro accuracy
+
+99.31%
+
+Micro precision
+
+92.31%
+
+Micro recall
+
+100%
+
+Quote grounding rate
+
+100%
+
+These results are based on a small, synthetic sample dataset and should not be interpreted as real-world performance guarantees.
+## Dashboard Preview
+
+### Screenshot 1 – Dashboard Overview
+![DocRisk Dashboard Overview](screenshots/docrisksample1.png)
+
+### Screenshot 2 – Analysis Results
+![DocRisk Analysis Results](screenshots/docrisksample2.png)
+
+🔐 Privacy and Security
+
+Use synthetic or authorized documents.
+
+Avoid uploading confidential or personally identifiable information.
+
+Uploaded documents are processed locally by this application.
+
+Temporary files created during analysis are deleted afterward.
+
+Review third-party dependencies and their licences before deployment.
+
+⚠️ Limitations
+
+The current application uses rules-based screening.
+
+Results depend on document wording and the available governance rules.
+
+Missing evidence does not necessarily mean non-compliance.
+
+Findings require human review.
+
+LLM integration requires a separately configured compatible client.
+
+🎯 Future Improvements
+
+Advanced NLP-based evidence extraction
+
+Improved risk classification
+
+More extensive evaluation datasets
+
+Enhanced privacy and security controls
+
+Additional reporting and visualization capabilities
+
+👩‍💻 Author
+
+Developed as an AI governance and responsible AI learning project.
+
+About the Developer
+
+Developed as an academic and portfolio project by an M.Tech final-year student specializing in Computer Science and Engineering (CSE), with a background in Data Science.
+
+Areas of Interest:
+
+Artificial Intelligence and Machine Learning
+
+Data Science and Analytics
+
+Responsible AI and AI Governance
+
+Python Development
+
+Project: DocRisk – AI Governance & Risk Checker
+
+📄 Disclaimer
+
+DocRisk is intended for educational and research purposes. It does not provide legal advice, professional compliance certification, or guarantees of regulatory compliance.
