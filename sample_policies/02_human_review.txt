@@ -1,0 +1,2 @@
+HUMAN REVIEW POLICY
+High-impact AI decisions require human review. Operators can override automated recommendations and escalate unusual outcomes.

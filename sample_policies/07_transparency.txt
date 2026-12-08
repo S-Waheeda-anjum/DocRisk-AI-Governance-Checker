@@ -1,0 +1,2 @@
+USER TRANSPARENCY STANDARD
+Users receive notification when they interact with an AI system. Model limitations and explainability information are disclosed.

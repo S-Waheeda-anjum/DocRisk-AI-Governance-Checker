@@ -1,0 +1,2 @@
+RISK MANAGEMENT POLICY
+A documented risk assessment and risk register are required before deployment. Each risk has a treatment owner and residual-risk decision.

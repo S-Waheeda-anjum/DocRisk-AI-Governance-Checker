@@ -1,0 +1,2 @@
+AI SYSTEM GOVERNANCE POLICY
+A designated owner is responsible for each AI system. A governance committee reviews high-impact deployments.

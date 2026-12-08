@@ -1,0 +1,2 @@
+AI SECURITY STANDARD
+Role-based access control is required. Sensitive model data is encrypted at rest and security testing is performed before release.

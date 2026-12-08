@@ -1,0 +1,2 @@
+DATA MANAGEMENT POLICY
+Training data sources are recorded. Data lineage and validation checks are maintained to assess data quality and representativeness.

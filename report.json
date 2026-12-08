@@ -1,0 +1,196 @@
+{
+  "document": "sample_policies/03_privacy.txt",
+  "mode": "rules",
+  "summary": {
+    "controls_checked": 12,
+    "evidence_found": 2,
+    "gaps_or_negative_evidence": 0,
+    "no_evidence": 10,
+    "grounding_rate": 1.0
+  },
+  "findings": [
+    {
+      "control_id": "GOV-01",
+      "control": "Accountability and ownership",
+      "status": "no_evidence_found",
+      "severity": "high",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Assign a named business owner and an accountable governance body for each AI system.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-02",
+      "control": "Human oversight",
+      "status": "no_evidence_found",
+      "severity": "high",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Define meaningful human review, override authority, escalation paths, and reviewer competence.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-03",
+      "control": "Privacy and personal data",
+      "status": "evidence_found",
+      "severity": "low",
+      "evidence_quote": "Teams complete a privacy impact assessment and apply data minimisation.",
+      "matched_terms": [
+        "privacy impact assessment",
+        "data minimisation"
+      ],
+      "suggested_control": "Document the lawful basis, minimize personal data, and complete a privacy impact assessment where appropriate.",
+      "grounded": true,
+      "retrieved_context": [
+        {
+          "sentence": "Teams complete a privacy impact assessment and apply data minimisation.",
+          "score": 0.4814403270714467,
+          "index": 2
+        },
+        {
+          "sentence": "Personal data is processed only for documented purposes.",
+          "score": 0.4241826721964568,
+          "index": 1
+        },
+        {
+          "sentence": "PRIVACY STANDARD",
+          "score": 0.12986548139518184,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "control_id": "GOV-04",
+      "control": "Security and access control",
+      "status": "no_evidence_found",
+      "severity": "high",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Apply least-privilege access, encryption, security testing, and vulnerability management.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-05",
+      "control": "Data quality and provenance",
+      "status": "no_evidence_found",
+      "severity": "medium",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Record data sources and lineage, validate quality, and assess representativeness and suitability.",
+      "grounded": null,
+      "retrieved_context": [
+        {
+          "sentence": "Personal data is processed only for documented purposes.",
+          "score": 0.2596634391575385,
+          "index": 1
+        },
+        {
+          "sentence": "Teams complete a privacy impact assessment and apply data minimisation.",
+          "score": 0.20213029321275838,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "control_id": "GOV-06",
+      "control": "Bias and fairness",
+      "status": "no_evidence_found",
+      "severity": "high",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Test outcomes across relevant groups, document fairness metrics, and mitigate identified bias.",
+      "grounded": null,
+      "retrieved_context": [
+        {
+          "sentence": "Teams complete a privacy impact assessment and apply data minimisation.",
+          "score": 0.3758655015440925,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "control_id": "GOV-07",
+      "control": "Transparency and explainability",
+      "status": "no_evidence_found",
+      "severity": "medium",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Tell affected users when AI is used and provide understandable explanations and limitations.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-08",
+      "control": "Risk assessment and impact analysis",
+      "status": "evidence_found",
+      "severity": "low",
+      "evidence_quote": "Teams complete a privacy impact assessment and apply data minimisation.",
+      "matched_terms": [
+        "impact assessment"
+      ],
+      "suggested_control": "Maintain a documented risk assessment, risk register, owners, mitigations, and residual-risk decisions.",
+      "grounded": true,
+      "retrieved_context": [
+        {
+          "sentence": "Teams complete a privacy impact assessment and apply data minimisation.",
+          "score": 0.4268140507015665,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "control_id": "GOV-09",
+      "control": "Monitoring and incident response",
+      "status": "no_evidence_found",
+      "severity": "high",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Monitor performance and drift, define incident reporting, and maintain response and escalation procedures.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-10",
+      "control": "Third-party and vendor management",
+      "status": "no_evidence_found",
+      "severity": "medium",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Assess suppliers before use and establish contractual, security, privacy, and ongoing review requirements.",
+      "grounded": null,
+      "retrieved_context": [
+        {
+          "sentence": "Teams complete a privacy impact assessment and apply data minimisation.",
+          "score": 0.26577704495591054,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "control_id": "GOV-11",
+      "control": "Documentation and recordkeeping",
+      "status": "no_evidence_found",
+      "severity": "medium",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Keep versioned technical documentation, decision records, approvals, and audit trails.",
+      "grounded": null,
+      "retrieved_context": []
+    },
+    {
+      "control_id": "GOV-12",
+      "control": "Lifecycle review and change management",
+      "status": "no_evidence_found",
+      "severity": "medium",
+      "evidence_quote": null,
+      "matched_terms": [],
+      "suggested_control": "Require periodic review and documented approval before material model, data, or purpose changes.",
+      "grounded": null,
+      "retrieved_context": []
+    }
+  ],
+  "disclaimer": "Heuristic screening only; not legal advice, certification, or proof of compliance."
+}

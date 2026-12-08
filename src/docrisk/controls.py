@@ -1,0 +1,43 @@
+
+"""A compact, explainable library of 12 AI governance controls.
+
+Patterns are intentionally transparent heuristics, not legal or certification tests.
+"""
+CONTROLS = [
+    {"id":"GOV-01","name":"Accountability and ownership","severity":"high",
+     "patterns":["accountable owner","owner is responsible","governance committee","designated owner","responsibility for the ai system"],
+     "recommendation":"Assign a named business owner and an accountable governance body for each AI system."},
+    {"id":"GOV-02","name":"Human oversight","severity":"high",
+     "patterns":["human review","human oversight","human in the loop","operator can override","manual approval","human intervention"],
+     "recommendation":"Define meaningful human review, override authority, escalation paths, and reviewer competence."},
+    {"id":"GOV-03","name":"Privacy and personal data","severity":"high",
+     "patterns":["personal data","privacy impact assessment","data protection","lawful basis","consent","data minimisation","data minimization"],
+     "recommendation":"Document the lawful basis, minimize personal data, and complete a privacy impact assessment where appropriate."},
+    {"id":"GOV-04","name":"Security and access control","severity":"high",
+     "patterns":["access control","role-based access","security testing","encryption","vulnerability management","multi-factor authentication"],
+     "recommendation":"Apply least-privilege access, encryption, security testing, and vulnerability management."},
+    {"id":"GOV-05","name":"Data quality and provenance","severity":"medium",
+     "patterns":["data quality","data lineage","data provenance","representative data","training data source","data validation"],
+     "recommendation":"Record data sources and lineage, validate quality, and assess representativeness and suitability."},
+    {"id":"GOV-06","name":"Bias and fairness","severity":"high",
+     "patterns":["bias testing","fairness assessment","disparate impact","protected groups","fairness metrics","bias mitigation"],
+     "recommendation":"Test outcomes across relevant groups, document fairness metrics, and mitigate identified bias."},
+    {"id":"GOV-07","name":"Transparency and explainability","severity":"medium",
+     "patterns":["explainability","explainable","user notification","inform users","model card","system card","limitations are disclosed"],
+     "recommendation":"Tell affected users when AI is used and provide understandable explanations and limitations."},
+    {"id":"GOV-08","name":"Risk assessment and impact analysis","severity":"high",
+     "patterns":["risk assessment","impact assessment","risk register","assess foreseeable risks","risk treatment","impact analysis"],
+     "recommendation":"Maintain a documented risk assessment, risk register, owners, mitigations, and residual-risk decisions."},
+    {"id":"GOV-09","name":"Monitoring and incident response","severity":"high",
+     "patterns":["continuous monitoring","performance monitoring","incident response","report incidents","drift monitoring","incident log"],
+     "recommendation":"Monitor performance and drift, define incident reporting, and maintain response and escalation procedures."},
+    {"id":"GOV-10","name":"Third-party and vendor management","severity":"medium",
+     "patterns":["vendor assessment","third-party assessment","supplier due diligence","contractual requirements","provider documentation","vendor review"],
+     "recommendation":"Assess suppliers before use and establish contractual, security, privacy, and ongoing review requirements."},
+    {"id":"GOV-11","name":"Documentation and recordkeeping","severity":"medium",
+     "patterns":["technical documentation","audit trail","retain records","decision log","version history","document model changes"],
+     "recommendation":"Keep versioned technical documentation, decision records, approvals, and audit trails."},
+    {"id":"GOV-12","name":"Lifecycle review and change management","severity":"medium",
+     "patterns":["periodic review","annual review","change management","revalidation","retrain approval","decommissioning"],
+     "recommendation":"Require periodic review and documented approval before material model, data, or purpose changes."},
+]

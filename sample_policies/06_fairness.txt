@@ -1,0 +1,2 @@
+FAIRNESS POLICY
+Teams perform bias testing across protected groups and document fairness metrics. Identified disparate impact must be mitigated.

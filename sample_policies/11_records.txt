@@ -1,0 +1,2 @@
+RECORDKEEPING POLICY
+Technical documentation, version history, decision logs and audit trails must be retained for each deployed AI system.
